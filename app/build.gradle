@@ -1,0 +1,47 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'org.sugee.alwayson'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'org.sugee.alwayson'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    // SuGee signing key (keep this repository PRIVATE).
+    // The same key must sign every update so it installs over the previous version.
+    signingConfigs {
+        sugee {
+            storeFile file('sugee-release.jks')
+            storePassword 'SuGeeb7092f98b8256975'
+            keyAlias 'sugee'
+            keyPassword 'SuGeeb7092f98b8256975'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.sugee
+        }
+        debug {
+            signingConfig signingConfigs.sugee
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
