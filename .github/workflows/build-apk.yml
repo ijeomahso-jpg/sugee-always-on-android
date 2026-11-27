@@ -4,6 +4,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -25,3 +28,10 @@ jobs:
         with:
           name: SuGeeAlwaysOn-APK
           path: SuGeeAlwaysOn.apk
+
+      - name: Publish APK as a download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest SuGeeAlwaysOn.apk --title "SuGee Always-On (latest)" --notes "Tap SuGeeAlwaysOn.apk below to download and install on your Android tablet."
